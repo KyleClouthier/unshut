@@ -1,0 +1,120 @@
+# unshut
+
+**Search is a file, not a company.** Search a whole library by meaning, offline, from one file on your own computer.
+For AI agents: search the free offline library first, and only pay for web search when it can't answer.
+
+```bash
+pip install unshut
+unshut setup starter                 # 4 MB emergency library, ready in a minute
+unshut search "how do I treat a burn"
+```
+
+```text
+Emergency Basics: 9,225 passages. Opened in 0.8 s, searched in 14 ms.
+
+First Aid/Burns: Thermal burns  [0.736]
+  You must stop the burning by removing the person from the source of the burn ... Cool the burn with copious
+  amounts of pure water until the pain is relieved ...
+  Source: Wikibooks, CC BY-SA 4.0, 2020-12-04
+```
+
+Every result is a real passage with its title, section, source, licence and date. Nothing is generated.
+
+## Libraries
+
+| `unshut setup ...` | What | Size |
+|---|---|---|
+| `starter` | Emergency library: first aid, safe water, storms, fire, power outages | 4 MB |
+| `wikipedia` | All of English Wikipedia, August 2026: 32.5 million passages, first aid kept whole | 9.7 GB |
+| `complete` | The same, every passage in full. **Recommended for agents on laptops and servers** | 19.4 GB |
+
+In our test the complete edition answered 49 of 100 hard questions on its own, the phone edition 41.
+
+Downloads resume if the connection drops. Libraries are hosted free on Hugging Face
+(`Rapscallion123/unshut-libraries`). The question reader (a small open model) is downloaded once and then runs on your
+CPU: no GPU, no server, no account. On a laptop, a search of all 32.5 million Wikipedia passages takes about 40-90 ms.
+
+## For AI agents: local first, your own key for the rest
+
+```bash
+unshut setup complete               # 19.4 GB; or "wikipedia" (9.7 GB) if disk is tight
+unshut key tavily tvly-...           # optional: or brave, exa, serper, perplexity
+unshut connect claude                # adds Unshut to Claude Code (prints the setup for Cursor and Claude Desktop)
+```
+
+The MCP server gives your agent:
+
+| Tool | What it does | Cost |
+|---|---|---|
+| `search` | Meaning search over the offline library. Every result says `strong: true/false` | Free, private, offline |
+| `web_search` | Only if you set a key: your own web search provider, for questions the library can't answer | Your provider's price |
+| `savings` | Searches answered offline vs paid this month, and dollars saved | |
+| `library_info` | Which library is loaded | |
+
+The agent is told to search the library first and to use the web only when no passage answers.
+
+**In our test** (100 random SimpleQA questions, one AI model, December 2026; [full results](https://unshut.org/developers)):
+
+| Setup | Correct of 100 | Paid searches |
+|---|---|---|
+| Paid web search alone (Tavily) | 70 | 77 |
+| **Unshut first, web only when needed** | **74** | **37** |
+| Unshut alone, offline (complete Wikipedia edition) | 49 | 0 |
+| Unshut alone, offline (phone edition) | 41 | 0 |
+| The AI alone, no search | 16 | 0 |
+
+Where we lose: news and anything newer than the library, and the long tail of the web. That's what the web fallback
+is for.
+
+## Without an agent
+
+```bash
+unshut search "who won the 1952 Kalinga Prize" --web   # library first; the web only if there's no strong match
+unshut savings
+```
+
+```text
+2026-12: 1,240 searches. 1,031 answered offline (83%), 209 sent to tavily.
+Saved about $8.25 at tavily's $8 per 1,000 searches. Spent $1.67 on paid searches.
+```
+
+In Python:
+
+```python
+from unshut import Library, Router
+
+lib = Library("~/.unshut/libraries/wikipedia-en-nano-2026-08-v2b.pack")
+lib.search("how do vaccines work", k=5)          # real passages, best first
+
+Router(lib).ask("what happened in the news today")  # {'source': 'offline' | 'web', 'results': [...]}
+```
+
+## Your own library
+
+Turn a folder of `.txt`, `.md` or `.pdf` files into a library you can search the same way (nothing leaves your computer):
+
+```bash
+unshut build ./my-manuals manuals.pack --name "Shop manuals"
+unshut search "how do I bleed the brakes" --pack manuals.pack
+```
+
+## Privacy
+
+- Searching a library happens entirely on your computer. Nothing is sent anywhere.
+- Web keys are read from environment variables or `~/.unshut/config.json` (owner-only). Web searches go straight from
+  your computer to your provider. Unshut never sees your key, your questions or the results, and never resells anything.
+- The savings meter keeps counts per month in `~/.unshut/savings.json`, never the questions.
+
+## Open core
+
+The file format, the readers, this package, the MCP server and the simple library builder are Apache-2.0. The
+large-scale index builder (the compression behind the Wikipedia libraries, which beats Google's ScaNN at the same size
+in our benchmarks) is not open.
+
+Wikipedia content: Wikipedia contributors, CC BY-SA 4.0. Emergency library sources and licences: https://unshut.org/sources
+
+## Links
+
+- Free app for phones (ask out loud, works in airplane mode): https://unshut.org/app
+- Developers: https://unshut.org/developers
+- Support the project: https://unshut.org/join

@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unshut"
+version = "0.2.0"
+description = "Offline meaning search from one file. Local-first search for AI agents (MCP): the library first, your own web key only when needed."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Kyle Clouthier", email = "kyle@simgen.dev" }]
+keywords = ["search", "offline", "mcp", "ai-agents", "rag", "wikipedia", "vector-search", "local-first"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Indexing",
+]
+# mcp is pinned below 2: mcp 2.x renamed FastMCP (Dec 2026); a clean install without the pin broke `unshut mcp`.
+dependencies = ["numpy>=1.24", "zstandard>=0.22", "onnxruntime>=1.17", "tokenizers>=0.19", "huggingface_hub>=0.24", "mcp>=1.2,<2"]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4"]
+dev = ["pytest>=8"]
+
+[project.urls]
+Homepage = "https://unshut.org"
+"For AI agents" = "https://agents.unshut.org"
+"Agent setup" = "https://agents.unshut.org/setup.md"
+Documentation = "https://unshut.org/developers"
+Support = "https://unshut.org/join"
+Source = "https://github.com/KyleClouthier/unshut"
+Changelog = "https://github.com/KyleClouthier/unshut/blob/main/CHANGELOG.md"
+
+[project.scripts]
+unshut = "unshut.__main__:main"
+
+[tool.setuptools]
+packages = ["unshut"]
+license-files = ["LICENSE"]
