@@ -39,6 +39,10 @@ def test_provider_parsing(monkeypatch, provider, payload, expect):
     r = web.search('q', 3, provider, 'key')[0]
     assert (r['title'], r['url'], r['text'], r['source']) == (*expect, provider)
 
+def test_clean_markdown_snippets():
+    raw = '# Kalinga Prize\n## Origins\nfunded it.[\\[4\\]](#ref-4) The first **prize** went in [1952](https://x.y) to de Broglie [7].'
+    assert web.clean(raw) == 'Kalinga Prize Origins funded it. The first prize went in 1952 to de Broglie.'
+
 def test_no_key_raises():
     with pytest.raises(RuntimeError): web.search('q')
 

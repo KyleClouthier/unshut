@@ -2,7 +2,7 @@
 this computer. Unshut never sees the key, the question or the results, and never resells anything.
 Keys come from environment variables (or `unshut key <provider> <key>`, stored only in ~/.unshut/config.json)."""
 from __future__ import annotations
-import json, os, urllib.parse, urllib.request
+import json, os, re, urllib.parse, urllib.request
 from .catalog import load_config
 
 # Default list prices in US$ per 1,000 searches (Dec 2026, providers' pricing pages; override with `unshut price`).
@@ -31,6 +31,16 @@ def _req(url, body=None, headers=None, timeout=20):
     req = urllib.request.Request(url, data, {'Content-Type': 'application/json', 'User-Agent': 'unshut', **(headers or {})})
     with urllib.request.urlopen(req, timeout=timeout) as r: return json.loads(r.read() or b'{}')
 
+_MD_LINK = re.compile(r'\[(?:\\\[)?([^\]]*?)(?:\\\])?\]\([^)]*\)')
+def clean(text: str) -> str:
+    """Provider snippets often arrive as Markdown (headings, links, footnote markers): make them plain, readable text."""
+    t = re.sub(r'\[\\\[\d{1,3}\\\]\]\([^)]*\)', '', text or '')   # footnote links like [\[4\]](#ref-4)
+    t = re.sub(r'\[\d{1,3}\](?!\()', '', t)              # bare footnote markers like [4] (not [1952](url) links)
+    t = _MD_LINK.sub(r'\1', t)                           # [text](url) -> text
+    t = re.sub(r'(?m)^\s{0,3}#{1,6}\s*', '', t)          # heading marks
+    t = re.sub(r'[*_`]{1,3}', '', t)                     # emphasis and code marks
+    return re.sub(r'\s+([.,;:!?])', r'\1', re.sub(r'\s+', ' ', t)).strip()
+
 def search(query: str, k: int = 5, provider: str | None = None, key: str | None = None) -> list[dict]:
     """Web results as [{title, url, text, source}]. Raises RuntimeError if no key is set."""
     if not provider or not key:
@@ -56,4 +66,4 @@ def search(query: str, k: int = 5, provider: str | None = None, key: str | None 
         rows = [(x.get('title'), x.get('url'), x.get('snippet')) for x in j.get('results', [])]
     else:
         raise RuntimeError(f'Unknown provider {provider}')
-    return [{'title': t or '', 'url': u or '', 'text': (s or '')[:1200], 'source': provider} for t, u, s in rows[:k]]
+    return [{'title': clean(t)[:200], 'url': u or '', 'text': clean(s)[:1200], 'source': provider} for t, u, s in rows[:k]]

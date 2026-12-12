@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1 (December 2026)
+
+- Web results come back as plain, readable text: Markdown headings, links and footnote markers from providers are
+  cleaned up (for people and for agents).
+- The starter library is now named "Unshut Emergency Library".
+- Source and changelog links on PyPI.
+
 ## 0.2.0 (December 2026)
 
 - `unshut setup starter|wikipedia|complete`: download an official library (resumable), checks disk space first.
