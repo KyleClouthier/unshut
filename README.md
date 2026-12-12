@@ -3,6 +3,8 @@
 **Search is a file, not a company.** Search a whole library by meaning, offline, from one file on your own computer.
 For AI agents: search the free offline library first, and only pay for web search when it can't answer.
 
+![unshut answering offline, then from the web with your own key, then showing the savings](https://raw.githubusercontent.com/KyleClouthier/unshut/main/docs/demo.gif)
+
 ```bash
 pip install unshut
 unshut setup starter                 # 4 MB emergency library, ready in a minute
