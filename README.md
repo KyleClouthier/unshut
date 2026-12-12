@@ -89,6 +89,17 @@ lib.search("how do vaccines work", k=5)          # real passages, best first
 Router(lib).ask("what happened in the news today")  # {'source': 'offline' | 'web', 'results': [...]}
 ```
 
+## LangChain and LlamaIndex
+
+Drop-in retrievers, tested: [`examples/langchain_retriever.py`](examples/langchain_retriever.py) and
+[`examples/llamaindex_retriever.py`](examples/llamaindex_retriever.py). Each returns real passages with title, section,
+source, licence, date and score. Set `strong_only=True` to drop weak matches so your chain can fall back to the web.
+
+```python
+retriever = UnshutRetriever(library=Library(default_library()), k=5)
+docs = retriever.invoke("how do I treat a burn")
+```
+
 ## Your own library
 
 Turn a folder of `.txt`, `.md` or `.pdf` files into a library you can search the same way (nothing leaves your computer):
