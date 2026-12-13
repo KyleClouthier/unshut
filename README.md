@@ -79,7 +79,8 @@ questions from Google's FRAMES set; same agent, complete Wikipedia edition, loca
 | Unshut alone, offline | 43 | 32 |
 | The AI alone, no search | 27 | 16 |
 
-So: about the same accuracy as paid web search, with half to four fifths fewer paid searches. One run each.
+So: about the same accuracy as paid web search, with half to four fifths fewer paid searches. One run each. At $8 per
+1,000 web searches that is about $2,900 to $14,600 saved per million agent questions.
 
 Where we lose: news and anything newer than the library, and the long tail of the web. That's what the web fallback
 is for.
