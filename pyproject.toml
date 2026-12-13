@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "unshut"
-version = "0.2.2"
+version = "0.2.3"
 description = "Search small enough to run anywhere: offline meaning search from one file. Local-first search for AI agents (MCP): the library first, your own web key only when needed."
 readme = "README.md"
 requires-python = ">=3.10"

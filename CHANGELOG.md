@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.3 (December 2026)
+
+- README: estimated savings per million agent questions. No code changes.
+
 ## 0.2.2 (December 2026)
 
 - README: second test on new questions (fact and multi-step), and a link to private offline libraries for organizations.
