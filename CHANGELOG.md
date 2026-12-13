@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.2 (December 2026)
+
+- README: second test on new questions (fact and multi-step), and a link to private offline libraries for organizations.
+  No code changes.
+
 ## 0.2.1 (December 2026)
 
 - Web results come back as plain, readable text: Markdown headings, links and footnote markers from providers are

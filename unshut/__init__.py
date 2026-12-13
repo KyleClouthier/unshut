@@ -2,5 +2,5 @@
 https://unshut.org"""
 from .library import Library
 from .router import Router
-__version__ = '0.2.1'
+__version__ = '0.2.2'
 __all__ = ['Library', 'Router']

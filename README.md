@@ -1,7 +1,11 @@
 # unshut
 
-**Search is a file, not a company.** Search a whole library by meaning, offline, from one file on your own computer.
+**Search small enough to run anywhere.** Search a whole library by meaning, offline, from one file on your own computer.
 For AI agents: search the free offline library first, and only pay for web search when it can't answer.
+
+Unshut fits all of English Wikipedia (32.5 million passages) in one file that answers in under a second on a phone with no
+internet. This package is the open, free part: the reader, the MCP server and a simple builder for your own files.
+Need your organization's documents as a private offline library? See [Unshut for organizations](https://unshut.org/organizations).
 
 ![unshut answering offline, then from the web with your own key, then showing the savings](https://raw.githubusercontent.com/KyleClouthier/unshut/main/docs/demo.gif)
 
@@ -64,6 +68,18 @@ The agent is told to search the library first and to use the web only when no pa
 | Unshut alone, offline (complete Wikipedia edition) | 49 | 0 |
 | Unshut alone, offline (phone edition) | 41 | 0 |
 | The AI alone, no search | 16 | 0 |
+
+**Second test, new questions** (December 13, 2026: 100 fresh SimpleQA questions none of the above, plus 50 harder multi-step
+questions from Google's FRAMES set; same agent, complete Wikipedia edition, local first computed from the two runs):
+
+| Setup | Fact questions (100) | Multi-step questions (50) |
+|---|---|---|
+| Paid web search alone (Tavily) | 68 correct, 73 paid searches | 36 correct, 112 paid searches |
+| **Unshut first, web only when needed** | **66 correct, 37 paid searches (-49%)** | **36 correct, 21 paid searches (-81%)** |
+| Unshut alone, offline | 43 | 32 |
+| The AI alone, no search | 27 | 16 |
+
+So: about the same accuracy as paid web search, with half to four fifths fewer paid searches. One run each.
 
 Where we lose: news and anything newer than the library, and the long tail of the web. That's what the web fallback
 is for.
@@ -130,4 +146,5 @@ Wikipedia content: Wikipedia contributors, CC BY-SA 4.0. Emergency library sourc
 
 - Free app for phones (ask out loud, works in airplane mode): https://unshut.org/app
 - Developers: https://unshut.org/developers
+- Private offline libraries for organizations: https://unshut.org/organizations
 - Support the project: https://unshut.org/join
