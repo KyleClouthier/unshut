@@ -59,6 +59,11 @@ The MCP server gives your agent:
 
 The agent is told to search the library first and to use the web only when no passage answers.
 
+[![KyleClouthier/unshut MCP server](https://glama.ai/mcp/servers/KyleClouthier/unshut/badges/score.svg)](https://glama.ai/mcp/servers/KyleClouthier/unshut)
+
+The Unshut MCP server is listed on [Glama](https://glama.ai/mcp/servers/KyleClouthier/unshut), where you can browse its tools,
+check its quality score and test it online with the [MCP Inspector](https://glama.ai/mcp/inspector) before installing.
+
 **In our test** (100 random SimpleQA questions, one AI model, December 2026; [full results](https://unshut.org/developers)):
 
 | Setup | Correct of 100 | Paid searches |
