@@ -1,7 +1,18 @@
 # unshut
 
-**Search small enough to run anywhere.** Search a whole library by meaning, offline, from one file on your own computer.
-For AI agents: search the free offline library first, and only pay for web search when it can't answer.
+**[Unshut](https://unshut.org) is a free app that answers with no internet.** First aid, maps, survival manuals and all of
+Wikipedia, saved on your phone. No account, no ads. Built by one developer in Petawawa, Ontario.
+Get it at **[unshut.org](https://unshut.org)**
+
+**What's open here:** the reader that searches a library, the file format, and a simple builder for your own files, all under
+Apache 2.0. You can check exactly how results are found.
+
+**What isn't:** the app itself, and the tool that builds the largest libraries.
+
+## For developers
+
+Search a whole library by meaning, offline, from one file on your own computer. For AI agents, search the free offline library
+first, and only pay for web search when it can't answer.
 
 Unshut fits all of English Wikipedia (32.5 million passages) in one file that answers in under a second on a phone with no
 internet. This package is the open, free part: the reader, the MCP server and a simple builder for your own files.
@@ -39,6 +50,65 @@ In our test the complete edition answered 49 of 100 hard questions on its own, t
 Downloads resume if the connection drops. Libraries are hosted free on Hugging Face
 (`Rapscallion123/unshut-libraries`). The question reader (a small open model) is downloaded once and then runs on your
 CPU: no GPU, no server, no account. On a laptop, a search of all 32.5 million Wikipedia passages takes about 40-90 ms.
+
+### The app's 35 optional libraries
+
+The same reader opens every library the app uses. Download one from
+[Hugging Face](https://huggingface.co/datasets/Rapscallion123/unshut-libraries) and search it:
+
+```python
+from huggingface_hub import hf_hub_download
+from unshut import Library
+
+path = hf_hub_download("Rapscallion123/unshut-libraries", "bushcraft-app.pack", repo_type="dataset")
+lib = Library(path)
+lib.search("how do I start a fire in the rain", k=3)
+```
+
+<details><summary>All 35 libraries</summary>
+
+| Library | File | Size |
+|---|---|---|
+| Health library (MedlinePlus) | `medline-app.pack` | 7 MB |
+| School library (OpenStax) | `school-app.pack` | 25 MB |
+| Aviation maintenance library | `faa-amt-handbooks-app.pack` | 8 MB |
+| The Bible | `bible-web-app.pack` | 8 MB |
+| Nuclear emergency library | `nuclear-app.pack` | 6 MB |
+| Home canning | `canning-app.pack` | 5 MB |
+| Wilderness survival and bushcraft | `bushcraft-app.pack` | 6 MB |
+| Disaster response (FEMA CERT) | `cert-app.pack` | 5 MB |
+| Cookbook (3,900 recipes) | `cookbook-app.pack` | 7 MB |
+| Pantry cookbook (150 recipes) | `pantry-app.pack` | 5 MB |
+| Repair guides (iFixit) | `ifixit-app.pack` | 106 MB |
+| Ham radio Q&A | `ham-app.pack` | 11 MB |
+| Outdoors and camping Q&A | `outdoors-app.pack` | 14 MB |
+| Cooking Q&A | `cooking-app.pack` | 30 MB |
+| Gardening Q&A | `gardening-app.pack` | 19 MB |
+| Home repair and DIY Q&A | `diy-app.pack` | 93 MB |
+| World travel guide (Wikivoyage) | `wikivoyage-app.pack` | 177 MB |
+| Founding documents (USA) | `founding-docs-app.pack` | 6 MB |
+| Swiss civil protection (Alertswiss) | `swiss-app.pack` | 5 MB |
+| Herbal medicine and wild plants | `herbal-app.pack` | 7 MB |
+| Care with no doctor (Ship's Medicine Chest) | `nodoctor-app.pack` | 5 MB |
+| Hunting, trapping and firearms | `hunting-app.pack` | 6 MB |
+| Medicine labels (FDA) | `meds-app.pack` | 6 MB |
+| Army first aid (2026) | `armyfirstaid-app.pack` | 5 MB |
+| Map and compass (Army) | `landnav-app.pack` | 5 MB |
+| Build and fix: carpentry and plumbing (Army) | `buildfix-app.pack` | 5 MB |
+| Cold weather and camp sanitation (Army) | `coldcamp-app.pack` | 5 MB |
+| English dictionary | `dictionary-app.pack` | 51 MB |
+| Farming and livestock | `farm-app.pack` | 8 MB |
+| Pets, horses and other animals | `pets-app.pack` | 7 MB |
+| Coping after a disaster | `coping-app.pack` | 5 MB |
+| Weather and storms | `weather-app.pack` | 5 MB |
+| Off-grid know-how (Appropedia) | `appropedia-app.pack` | 29 MB |
+| Trade skills by hand | `trades-app.pack` | 9 MB |
+| How-to and school books (Wikibooks) | `wikibooks-app.pack` | 11 MB |
+
+</details>
+
+Licences differ from library to library, and some don't allow commercial use. Every passage carries its own source and licence.
+The full list is at [unshut.org/sources](https://unshut.org/sources).
 
 ## For AI agents: local first, your own key for the rest
 
@@ -142,7 +212,8 @@ unshut search "how do I bleed the brakes" --pack manuals.pack
 
 ## Open core
 
-The file format, the readers, this package, the MCP server and the simple library builder are Apache-2.0. The
+The file format, the reader, this package, the MCP server and the simple library builder are Apache-2.0. The app is not
+open source. The
 large-scale index builder (the compression behind the Wikipedia libraries, which beats Google's ScaNN at the same size
 in our benchmarks) is not open.
 
