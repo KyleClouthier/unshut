@@ -51,7 +51,7 @@ Downloads resume if the connection drops. Libraries are hosted free on Hugging F
 (`Rapscallion123/unshut-libraries`). The question reader (a small open model) is downloaded once and then runs on your
 CPU: no GPU, no server, no account. On a laptop, a search of all 32.5 million Wikipedia passages takes about 40-90 ms.
 
-### The app's 35 optional libraries
+### The app's 36 optional libraries
 
 The same reader opens every library the app uses. Download one from
 [Hugging Face](https://huggingface.co/datasets/Rapscallion123/unshut-libraries) and search it:
@@ -65,7 +65,7 @@ lib = Library(path)
 lib.search("how do I start a fire in the rain", k=3)
 ```
 
-<details><summary>All 35 libraries</summary>
+<details><summary>All 36 libraries</summary>
 
 | Library | File | Size |
 |---|---|---|
@@ -98,6 +98,7 @@ lib.search("how do I start a fire in the rain", k=3)
 | Cold weather and camp sanitation (Army) | `coldcamp-app.pack` | 5 MB |
 | English dictionary | `dictionary-app.pack` | 51 MB |
 | Farming and livestock | `farm-app.pack` | 8 MB |
+| Canadian emergency guides (English and French) | `canada-app.pack` | 6 MB |
 | Pets, horses and other animals | `pets-app.pack` | 7 MB |
 | Coping after a disaster | `coping-app.pack` | 5 MB |
 | Weather and storms | `weather-app.pack` | 5 MB |
