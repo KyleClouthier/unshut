@@ -4,7 +4,7 @@
 Wikipedia, saved on your phone. No account, no ads. Built by one developer in Petawawa, Ontario.
 Get it at **[unshut.org](https://unshut.org)**
 
-There's also a full Android app, one file with no app store, at **[unshut.org/android](https://unshut.org/android)**. It's 410 MB with everything it needs inside, including the voice reader, so you can ask out loud with no signal from the first minute.
+There's also a full Android app, one file with no app store, at **[unshut.org/android](https://unshut.org/android)**. It's 496 MB with everything it needs inside, including the voice reader, so you can ask out loud with no signal from the first minute.
 
 **What's open here:** the reader that searches a library, the file format, and a simple builder for your own files, all under
 Apache 2.0. You can check exactly how results are found.
