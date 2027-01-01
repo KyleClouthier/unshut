@@ -224,7 +224,7 @@ Wikipedia content: Wikipedia contributors, CC BY-SA 4.0. Emergency library sourc
 
 ## Links
 
-- Free app for phones (ask out loud, works in airplane mode): https://unshut.org/app
+- Free app for phones (ask out loud, or point the camera at a thing, works in airplane mode): https://unshut.org/app
 - Developers: https://unshut.org/developers
 - Private offline libraries for organizations: https://unshut.org/organizations
 - Support the project: https://unshut.org/join
