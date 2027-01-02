@@ -225,7 +225,7 @@ Wikipedia content: Wikipedia contributors, CC BY-SA 4.0. Emergency library sourc
 
 ## Links
 
-- Free app for phones (ask out loud, or point the camera at a plant, an animal or a tool, over 800,000 names offline): https://unshut.org/app
+- Free app for phones (ask out loud, or point the camera at a plant, an animal or a tool, over 800,000 names offline, or save a family meeting place on the map): https://unshut.org/app
 - Developers: https://unshut.org/developers
 - Private offline libraries for organizations: https://unshut.org/organizations
 - Support the project: https://unshut.org/join
